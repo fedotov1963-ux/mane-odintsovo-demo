@@ -1,0 +1,301 @@
+/* Манэ - стиль «Мрамор и шампань» */
+:root{
+  --bg:#F7F4EF;
+  --ink:#211D18;
+  --ink-soft:#5C554B;
+  --gold:#B9975B;
+  --gold-deep:#9A7A3F;
+  --dark:#171512;
+  --white:#FFFFFF;
+  --line:rgba(185,151,91,.35);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  font-weight:400;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Marcellus',serif;font-weight:400;line-height:1.15}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.label{
+  display:inline-block;
+  font-size:12px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  margin-bottom:14px;
+}
+.label::before{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
+.label.light{color:var(--gold)}
+.section{padding:88px 0}
+.section h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+.section-sub{color:var(--ink-soft);max-width:620px;margin-bottom:40px}
+
+/* кнопки */
+.btn{
+  display:inline-block;
+  padding:15px 32px;
+  border-radius:999px;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:.04em;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  cursor:pointer;
+  border:1px solid transparent;
+}
+.btn-gold{
+  background:linear-gradient(135deg,#CBA964,#A8834A);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(154,122,63,.35);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(154,122,63,.45)}
+.btn-ghost{border-color:var(--gold);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:rgba(185,151,91,.12)}
+
+/* шапка */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,244,239,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:28px;height:74px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.brand-name{font-family:'Marcellus',serif;font-size:22px;line-height:1;display:flex;flex-direction:column}
+.brand-name small{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-size:14px;letter-spacing:.06em;color:var(--ink-soft);transition:color .2s}
+.nav a:hover{color:var(--gold-deep)}
+.header-cta{padding:11px 26px;font-size:14px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{padding:64px 0 72px;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(185,151,91,.18),transparent 65%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,54px);margin:6px 0 18px}
+.rating-line{font-size:15px;color:var(--ink-soft);margin-bottom:16px}
+.stars{color:var(--gold);letter-spacing:.18em;margin-right:8px}
+.lead{font-size:17px;color:var(--ink-soft);max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
+.hero-card{position:relative;max-width:430px;justify-self:end;width:100%}
+.hero-card img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:220px 220px var(--radius) var(--radius);
+  border:1px solid var(--line);
+  box-shadow:0 30px 60px rgba(33,29,24,.18);
+}
+.hero-badge{
+  position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+  background:rgba(255,255,255,.94);
+  border:1px solid var(--line);
+  color:var(--gold-deep);
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  padding:10px 22px;border-radius:999px;white-space:nowrap;
+}
+
+/* статистика */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:34px 24px}
+.stat{text-align:center}
+.stat strong{font-family:'Marcellus',serif;font-size:34px;color:var(--gold-deep);display:block}
+.stat span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* услуги */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px 28px;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(33,29,24,.1)}
+.service-card h3{font-size:22px;margin-bottom:18px;color:var(--ink)}
+.mini-price{list-style:none;margin-bottom:18px}
+.mini-price li{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;
+  padding:9px 0;border-bottom:1px dashed rgba(185,151,91,.3);
+  font-size:14.5px;color:var(--ink-soft);
+}
+.mini-price b{margin-left:auto;color:var(--ink);font-weight:600;white-space:nowrap}
+.card-link{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);white-space:nowrap}
+.card-link::after{content:" →"}
+
+/* запись */
+.booking{background:var(--dark);color:#EFE9DF;padding:80px 0}
+.booking h2{color:#fff;margin-bottom:14px}
+.booking-lead{color:rgba(239,233,223,.72);max-width:460px}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.steps{list-style:none;display:flex;flex-direction:column;gap:18px}
+.steps li{
+  display:flex;align-items:center;gap:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(185,151,91,.3);
+  border-radius:14px;padding:18px 22px;
+  font-size:15.5px;
+}
+.steps li span{
+  flex:0 0 40px;height:40px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Marcellus',serif;font-size:18px;
+}
+.booking-cta{grid-column:1/-1;justify-self:start}
+
+/* прайс */
+.price-wrap{max-width:860px}
+.price-group{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.price-group summary{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 26px;cursor:pointer;list-style:none;
+  font-family:'Marcellus',serif;font-size:19px;
+  transition:background .2s;
+}
+.price-group summary::-webkit-details-marker{display:none}
+.price-group summary:hover{background:rgba(185,151,91,.07)}
+.price-group summary::after{
+  content:"+";font-size:24px;color:var(--gold-deep);
+  transition:transform .25s;margin-left:auto;
+}
+.price-group[open] summary::after{transform:rotate(45deg)}
+.price-count{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.price-group ul{list-style:none;padding:6px 26px 22px}
+.price-group li{
+  display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;
+  padding:10px 0;border-bottom:1px dashed rgba(185,151,91,.28);
+}
+.p-name{font-size:15px;font-weight:500}
+.p-desc{width:100%;font-size:13px;color:var(--ink-soft)}
+.p-price{margin-left:auto;font-weight:600;color:var(--gold-deep);white-space:nowrap}
+
+/* работы */
+.section-tinted{background:linear-gradient(180deg,rgba(185,151,91,.08),transparent)}
+.works-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.work img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;
+  border-radius:150px 150px 14px 14px;
+  border:1px solid var(--line);
+  transition:transform .3s ease;
+}
+.work:hover img{transform:translateY(-4px)}
+.work figcaption{
+  text-align:center;margin-top:12px;
+  font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+}
+
+/* мастера */
+.masters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.master{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;text-align:center;
+  transition:transform .25s ease;
+}
+.master:hover{transform:translateY(-4px)}
+.mono{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:64px;height:64px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold-deep);
+  font-family:'Marcellus',serif;font-size:28px;
+  margin-bottom:16px;
+}
+.master h3{font-size:20px;margin-bottom:6px}
+.master p{font-size:14px;color:var(--ink-soft)}
+
+/* отзывы */
+.reviews{background:var(--dark);color:#EFE9DF}
+.reviews h2{color:#fff}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.reviews blockquote{
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(185,151,91,.3);
+  border-radius:var(--radius);
+  padding:30px 28px;
+  display:flex;flex-direction:column;gap:20px;
+}
+.reviews blockquote p{font-size:15px;line-height:1.7;color:rgba(239,233,223,.88);font-style:italic}
+.reviews blockquote footer{
+  margin-top:auto;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+}
+
+/* контакты */
+.contacts-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.contact-list{list-style:none;margin:26px 0 32px;display:flex;flex-direction:column;gap:16px}
+.contact-list li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding-bottom:16px;border-bottom:1px dashed rgba(185,151,91,.35)}
+.contact-list b{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;padding-top:3px}
+.contact-list a{border-bottom:1px solid var(--gold)}
+.contacts-photo{position:relative;max-width:440px;justify-self:end;width:100%}
+.contacts-photo img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  box-shadow:0 24px 50px rgba(33,29,24,.16);
+}
+.contacts-photo figcaption{
+  position:absolute;left:18px;bottom:18px;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);
+  padding:8px 18px;border-radius:999px;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);
+}
+
+/* подвал */
+.footer{border-top:1px solid var(--line);padding:44px 0;background:var(--white)}
+.footer-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.footer-logo{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.footer p{font-size:14px;color:var(--ink-soft)}
+.footer-demo{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
+
+/* мобильная */
+@media (max-width:960px){
+  .services-grid,.masters-grid{grid-template-columns:repeat(2,1fr)}
+  .works-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid,.booking-grid,.contacts-grid{grid-template-columns:1fr;gap:40px}
+  .hero-card,.contacts-photo{justify-self:center;max-width:380px}
+  .reviews-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .nav{
+    position:fixed;inset:74px 0 auto 0;
+    flex-direction:column;gap:0;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    padding:10px 24px 22px;
+    transform:translateY(-130%);transition:transform .3s ease;
+  }
+  .nav.open{transform:translateY(0)}
+  .nav a{padding:13px 0;border-bottom:1px dashed rgba(185,151,91,.3);font-size:16px}
+  .burger{display:flex}
+  .header-cta{display:none}
+}
+@media (max-width:600px){
+  .section{padding:64px 0}
+  .label{font-size:10.5px;letter-spacing:.2em;max-width:100%;white-space:normal}
+  .services-grid,.masters-grid,.works-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:30px}
+  .price-group summary{font-size:16px;padding:16px 18px}
+  .price-group ul{padding:4px 18px 16px}
+  .contact-list li{grid-template-columns:1fr;gap:4px}
+  .booking-cta{width:100%;text-align:center}
+  .btn{width:100%;text-align:center}
+  .hero-actions{width:100%}
+}
