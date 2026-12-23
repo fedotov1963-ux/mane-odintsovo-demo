@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
 </head>
 <body>
@@ -28,7 +28,7 @@
       <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn-gold header-cta" href="https://wa.me/79663177773?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9C%D0%B0%D0%BD%D1%8D" target="_blank" rel="noopener">Записаться</a>
+    <a class="btn btn-gold header-cta" href="#zapis">Записаться</a>
     <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -43,10 +43,10 @@
       <p class="rating-line"><span class="stars">★★★★★</span> 5,0 на Яндекс Картах - 334 отзыва</p>
       <p class="lead">Стрижки и окрашивание, маникюр и педикюр, косметология, массаж, лазерная эпиляция и мужской барбер. Приходите одним днём и совмещайте услуги - мастера подстроятся под ваш график.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="https://wa.me/79663177773?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9C%D0%B0%D0%BD%D1%8D" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+        <a class="btn btn-gold" href="#zapis">Записаться онлайн</a>
         <a class="btn btn-ghost" href="#price">Смотреть прайс</a>
       </div>
-      <p class="hero-note">Ежедневно 09:00-21:00 - ответим в WhatsApp за пару минут</p>
+      <p class="hero-note">Ежедневно 09:00-21:00 - запись на сайте за минуту, без переписки в мессенджерах</p>
     </div>
     <figure class="hero-card">
       <img src="assets/hero.jpg" alt="Ресепшн салона Манэ с неоновой вывеской">
@@ -134,19 +134,12 @@
   </div>
 </section>
 
-<section class="booking" id="booking">
-  <div class="container booking-grid">
-    <div>
-      <p class="label light">Запись</p>
-      <h2>Запись без долгой переписки</h2>
-      <p class="booking-lead">Одно сообщение - и администратор предложит свободные окна под ваш график. Без звонков в рабочее время и ожидания ответа «есть место или нет».</p>
-    </div>
-    <ol class="steps">
-      <li><span>1</span>Напишите в WhatsApp, какая услуга нужна</li>
-      <li><span>2</span>Получите варианты времени на ближайшие дни</li>
-      <li><span>3</span>Приходите - мастер уже ждёт вас</li>
-    </ol>
-    <a class="btn btn-gold booking-cta" href="https://wa.me/79663177773?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9C%D0%B0%D0%BD%D1%8D" target="_blank" rel="noopener">Написать в WhatsApp</a>
+<section class="booking" id="zapis">
+  <div class="container">
+    <p class="label light">Онлайн-запись</p>
+    <h2>Запишитесь за минуту - прямо на сайте</h2>
+    <p class="booking-lead">Выберите мастера, услугу и удобное время - без звонков и переписки в мессенджерах. Администратор подтвердит запись по телефону. Работаем ежедневно 09:00-21:00.</p>
+    <div id="zapis-app" style="margin-top:36px"></div>
   </div>
 </section>
 
@@ -413,6 +406,32 @@
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="container">
+    <p class="label">Вопросы</p>
+    <h2>Частые вопросы о записи</h2>
+    <p class="section-sub">Собрали то, о чём спрашивают чаще всего перед первым визитом.</p>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button type="button">Можно ли выбрать конкретного мастера?</button>
+        <div class="body">Да. При онлайн-записи вы выбираете мастера по имени - например, Софию, Гули или Армана, которых хвалят в отзывах. Если именной мастер не важен, выберите «Любой мастер» - администратор подберёт свободного специалиста нужного направления.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button">Как быстро подтвердят запись?</button>
+        <div class="body">Сразу после отправки заявки администратор свяжется с вами по телефону и подтвердит время. Обычно это занимает несколько минут в часы работы салона (ежедневно 09:00-21:00).</div>
+      </div>
+      <div class="faq-item">
+        <button type="button">Можно ли записаться сразу на несколько услуг?</button>
+        <div class="body">Да, салон специально работает в формате «всё под одной крышей» - мастера подстроятся под ваш график и совместят, например, стрижку и маникюр в один визит. Оставьте пожелание в комментарии при звонке администратора.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button">Цены на сайте актуальные?</button>
+        <div class="body">Да, прайс совпадает с карточкой салона на Яндекс Картах. У части услуг цена «от» - точную стоимость назовёт администратор: она зависит от длины волос, сложности окрашивания и расходных материалов.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="contacts">
   <div class="container contacts-grid">
     <div class="contacts-text">
@@ -425,7 +444,7 @@
         <li><b>WhatsApp</b><span><a href="https://wa.me/79663177773" target="_blank" rel="noopener">написать в чат</a></span></li>
       </ul>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="https://wa.me/79663177773?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9C%D0%B0%D0%BD%D1%8D" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+        <a class="btn btn-gold" href="#zapis">Записаться онлайн</a>
         <a class="btn btn-ghost" href="https://yandex.ru/maps/org/mane/88392336377/" target="_blank" rel="noopener">Открыть на Картах</a>
       </div>
     </div>
@@ -446,6 +465,8 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="booking-data.js?v=2"></script>
+<script src="booking.js?v=2"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
