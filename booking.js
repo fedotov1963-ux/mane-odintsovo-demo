@@ -17,7 +17,7 @@
   var root = document.getElementById('zapis-app');
   if (!root || typeof WB_MASTERS === 'undefined') return;
 
-  var state = { master: null, service: null, day: null, time: null };
+  var state = { master: null, service: null, day: null, time: null, step: 0 };
   var steps = ['Мастер', 'Услуга', 'Время', 'Контакты'];
 
   function plural(n, a, b, c) { n = Math.abs(n) % 100; var d = n % 10; if (n > 10 && n < 20) return c; if (d > 1 && d < 5) return b; if (d === 1) return a; return c; }
@@ -66,12 +66,7 @@
     return out;
   }
 
-  function stepIdx() {
-    if (!state.master && state.master !== '') return 0;
-    if (!state.service) return 1;
-    if (state.time == null) return 2;
-    return 3;
-  }
+  function stepIdx() { return state.step; }
 
   function head() {
     var cur = stepIdx();
@@ -103,6 +98,7 @@
       el.addEventListener('click', function () {
         state.master = el.getAttribute('data-id'); // '' = любой
         state.service = null; state.day = null; state.time = null;
+        state.step = 1;
         render();
       });
     });
@@ -132,6 +128,7 @@
         var id = b.getAttribute('data-id');
         for (var i = 0; i < WB_SERVICES.length; i++) if (WB_SERVICES[i].id === id) state.service = WB_SERVICES[i];
         state.day = null; state.time = null;
+        state.step = 2;
         render();
       });
     });
@@ -140,13 +137,13 @@
   /* шаг 3: время */
   function renderTime() {
     var days = nextDays(7);
-    if (state.day == null) state.day = 0;
-    var slots = slotsFor(state.day, state.master);
+    var dayIdx = state.day == null ? 0 : state.day;
+    var slots = slotsFor(dayIdx, state.master);
     var freeCount = slots.filter(function (s) { return s.free; }).length;
     root.innerHTML = head() + backBtn() +
       '<h3 class="zp-h">Когда вам удобно?</h3>' +
       '<div class="zp-days">' + days.map(function (d) {
-        return '<button type="button" class="zp-day' + (state.day === d.idx ? ' sel' : '') + '" data-i="' + d.idx + '">' + d.wd + ', ' + d.label + '<small>' + (d.idx === 0 ? 'завтра' : '') + '</small></button>';
+        return '<button type="button" class="zp-day' + (dayIdx === d.idx ? ' sel' : '') + '" data-i="' + d.idx + '">' + d.wd + ', ' + d.label + '<small>' + (d.idx === 0 ? 'завтра' : '') + '</small></button>';
       }).join('') + '</div>' +
       '<div class="zp-slots">' + slots.map(function (s, i) {
         return '<button type="button" class="zp-slot' + (s.free ? '' : ' off') + (state.time === i && s.free ? ' sel' : '') + '" data-i="' + i + '"' + (s.free ? '' : ' disabled') + '>' + s.t + '</button>';
@@ -159,7 +156,7 @@
     });
     root.querySelectorAll('.zp-slot:not(.off)').forEach(function (b) {
       b.addEventListener('click', function () {
-        state.time = +b.getAttribute('data-i'); render();
+        state.time = +b.getAttribute('data-i'); state.step = 3; render();
       });
     });
   }
@@ -167,8 +164,9 @@
   /* шаг 4: контакты + сводка */
   function renderForm() {
     var m = state.master ? masterById(state.master).name : 'Любой мастер';
-    var d = nextDays(7)[state.day];
-    var when = d.wd + ', ' + d.label + ', ' + slotsFor(state.day, state.master)[state.time].t;
+    var dayIdx = state.day == null ? 0 : state.day;
+    var d = nextDays(7)[dayIdx];
+    var when = d.wd + ', ' + d.label + ', ' + slotsFor(dayIdx, state.master)[state.time].t;
     root.innerHTML = head() + backBtn() +
       '<h3 class="zp-h">Почти готово</h3>' +
       '<div class="zp-sum"><div class="t">Ваша запись</div>' +
@@ -199,11 +197,7 @@
   }
   root.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'zp-back') {
-      if (state.time != null) state.time = null;
-      else if (state.day != null) { state.day = null; }
-      else if (state.service) state.service = null;
-      else state.master = null;
-      render();
+      if (state.step > 0) { state.step--; render(); }
     }
   });
 
