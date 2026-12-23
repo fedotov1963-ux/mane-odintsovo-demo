@@ -50,7 +50,8 @@
     for (var m = 9 * 60; m <= 20 * 60 + 30; m += 30, i++) {
       var h = ('0' + Math.floor(m / 60)).slice(-2), mm = ('0' + (m % 60)).slice(-2);
       var seed = (dayIdx + 1) * 53 + midSum + i * 29 + (m % 97);
-      out.push({ t: h + ':' + mm, free: (seed % 10) < 6 });
+      var hx = (seed * 2654435761) >>> 0; // перемешивание бит, чтобы не было вырожденных дней
+      out.push({ t: h + ':' + mm, free: (hx % 10) < 6 });
     }
     return out;
   }
